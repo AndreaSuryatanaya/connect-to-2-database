@@ -1,0 +1,16 @@
+generator client {
+ provider = "prisma-client-js"
+ output   = "../../node_modules/@prisma/staff-client"
+}
+
+datasource db {
+ provider = "mysql"
+ url      = env("DATABASE_URL_STAFF")
+}
+
+model Staff {
+ id        Int      @id @default(autoincrement())
+ name      String
+ email     String   @unique
+ createdAt DateTime @default(now())
+}
